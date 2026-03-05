@@ -192,6 +192,55 @@
         justify-content: center;
         text-decoration: none;
     }
+    .status-wrapper {
+    display: flex;
+    justify-content: center;
+    margin: 20px 0;
+}
+
+.status-box {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 18px;
+    border-radius: 30px;
+    background: rgba(255, 255, 255, 0.9);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+}
+
+/* Yanıp Sönen Nokta ve Çerçevesi */
+.pulse-point {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    position: relative;
+    display: inline-block;
+}
+
+/* Etrafındaki Hareketli Halka */
+.pulse-point::before {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    animation: status-pulse 2s infinite;
+    opacity: 0.7;
+}
+
+@keyframes status-pulse {
+    0% { transform: scale(1); opacity: 0.8; }
+    100% { transform: scale(2.5); opacity: 0; }
+}
+
+/* Renk Durumları */
+.open .pulse-point, .open .pulse-point::before { background-color: #2ecc71; } /* Yeşil */
+.closed .pulse-point, .closed .pulse-point::before { background-color: #e74c3c; animation: none; } /* Kırmızı (Kapalıyken yanmaz) */
+.open { color: #1b5e20; border: 1px solid #c8e6c9; }
+.closed { color: #b71c1c; border: 1px solid #ffcdd2; }
     </style>
     <a href="https://wa.me/905XXXXXXXXX" class="whatsapp-float" target="_blank">
    <span>💬</span> </a>
@@ -199,7 +248,26 @@
 <body>
 
     <header>
-        <a href="#" class="logo">NEVA<span>KAFE</span></a>
+        <div class="logo-group">
+    <a href="#" class="logo">NEVA<span>KAFE</span></a>
+    
+    <div id="status-indicator" class="status-badge" onclick="toggleHours()">
+        <div class="pulse-container">
+            <span class="dot"></span>
+            <span class="ring"></span>
+        </div>
+        <span id="status-text">Yükleniyor...</span>
+
+        <div id="hours-tooltip" class="hours-tooltip">
+            <strong>Çalışma Saatlerimiz</strong>
+            <hr>
+            <p>Hafta İçi: 09:00 - 22:00</p>
+            <p>Cumartesi: 09:00 - 23:00</p>
+            <p>Pazar: 10:00 - 22:00</p>
+        </div>
+    </div>
+</div>
+</div>
         <nav>
             <ul>
                 <li><a href="#home">Ana Sayfa</a></li>
@@ -254,6 +322,26 @@
         </div>
     </div>
 </a>
+<a href="icecek-menu.html" style="text-decoration: none; color: inherit;">
+    <div class="menu-card">
+        <img src="https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=500&q=80" alt="İçecekler">
+        <div class="card-body">
+            <span class="tag">SOĞUK & SICAK</span>
+            <h3>İçecek Menüsü</h3>
+            <p>Tap taze içecekler ve kahveler</p>
+        </div>
+    </div>
+</a>
+<a href="kahve-menu.html" style="text-decoration: none; color: inherit;">
+    <div class="menu-card">
+        <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=500&q=80" alt="Kahve">
+        <div class="card-body">
+            <span class="tag" style="background:#6f4e37;">TAZE ÇEKİLMİŞ</span>
+            <h3>Kahve Dünyası</h3>
+            <p>Türk kahvesinden dünya lezzetlerine uzanan yolculuk.</p>
+        </div>
+    </div>
+</a>
     </div>
 <style>
     /* Yorumlar Bölümü İçin Ek CSS */
@@ -277,6 +365,101 @@
         box-shadow: 0 5px 15px rgba(0,0,0,0.05);
     }
     .stars { color: #f1c40f; margin-bottom: 10px; }
+    /* Logo ve Rozeti Yan Yana Hizalar */
+.logo-group {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* Rozet Tasarımı */
+.status-badge {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 800;
+    text-transform: uppercase;
+    border: 1px solid transparent;
+}
+
+/* Yanıp Sönen Nokta ve Halka */
+.pulse-container {
+    position: relative;
+    width: 8px;
+    height: 8px;
+}
+
+.dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    display: block;
+}
+
+.ring {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    animation: status-ring-pulse 1.8s ease-out infinite;
+}
+
+@keyframes status-ring-pulse {
+    0% { transform: scale(1); opacity: 0.8; }
+    100% { transform: scale(3); opacity: 0; }
+}
+
+/* Renkler: Açık */
+.open { background: #f0fdf4; color: #166534; border-color: #bbf7d0; }
+.open .dot, .open .ring { background: #22c55e; }
+
+/* Renkler: Kapalı */
+.closed { background: #fef2f2; color: #991b1b; border-color: #fecaca; }
+.closed .dot { background: #ef4444; }
+.closed .ring { display: none; }
+/* Rozeti tıklanabilir yap */
+.status-badge {
+    position: relative;
+    cursor: pointer;
+    user-select: none;
+}
+
+/* Bilgi Kutusu Tasarımı */
+.hours-tooltip {
+    display: none; /* Başlangıçta gizli */
+    position: absolute;
+    top: 130%;
+    left: 0;
+    background: white;
+    color: #333;
+    padding: 12px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    width: 180px;
+    z-index: 1000;
+    border: 1px solid #eee;
+    font-size: 12px;
+    text-transform: none; /* Büyük harf zorunluluğunu kaldırır */
+}
+
+.hours-tooltip.active {
+    display: block;
+    animation: fadeInDown 0.3s ease;
+}
+
+.hours-tooltip strong { color: var(--ana-turuncu, #ff8c00); display: block; margin-bottom: 5px; }
+.hours-tooltip hr { border: 0; border-top: 1px solid #eee; margin: 5px 0; }
+.hours-tooltip p { margin: 3px 0; font-weight: 500; }
+
+@keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
 </style>
 
 <section class="reviews">
@@ -417,5 +600,43 @@
 <div class="copyright">
     &copy; 2026 Doyumtepe. Tüm hakları saklıdır.
 </div>
+<script>
+    function updateStatus() {
+        const now = new Date();
+        const hour = now.getHours();
+        const container = document.getElementById('status-indicator');
+        const text = document.getElementById('status-text');
+        
+        // Çalışma Saatleri: 09:00 - 22:00
+        const isOpen = hour >= 9 && hour < 22;
+
+        if (isOpen) {
+            container.classList.add('open');
+            container.classList.remove('closed');
+            text.innerHTML = "ŞU AN AÇIĞIZ";
+        } else {
+            container.classList.add('closed');
+            container.classList.remove('open');
+            text.innerHTML = "ŞU AN KAPALIYIZ";
+        }
+    }
+
+    updateStatus();
+    setInterval(updateStatus, 60000); // Her dakika kontrol et
+    function toggleHours() {
+    const tooltip = document.getElementById('hours-tooltip');
+    tooltip.classList.toggle('active');
+}
+
+// Boş bir yere tıklandığında kutuyu kapatmak için:
+window.onclick = function(event) {
+    if (!event.target.closest('#status-indicator')) {
+        const tooltip = document.getElementById('hours-tooltip');
+        if (tooltip.classList.contains('active')) {
+            tooltip.classList.remove('active');
+        }
+    }
+}
+</script>
 </body>
 </html>
