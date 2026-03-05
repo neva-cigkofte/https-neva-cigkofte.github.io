@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gurme Lezzet Durağı | Çiğköfte, Tost & Tatlı</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=Caveat:wght@700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --ana-turuncu: #ff8c00;
+            --acik-turuncu: #fff4e6;
+            --koyu: #1a1a1d;
+            --beyaz: #ffffff;
+            --gri: #f8f8f8;
+            --kahve: #4e342e;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--beyaz);
+            color: var(--koyu);
+        }
+
+        /* --- NAVIGASYON --- */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 8%;
+            background: rgba(255, 255, 255, 0.98);
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 900;
+            color: var(--koyu);
+            text-decoration: none;
+        }
+
+        .logo span { color: var(--ana-turuncu); }
+
+        nav ul { display: flex; list-style: none; }
+        nav ul li { margin-left: 25px; }
+        nav ul li a {
+            text-decoration: none;
+            color: var(--koyu);
+            font-weight: 700;
+            font-size: 13px;
+            text-transform: uppercase;
+            transition: 0.3s;
+        }
+        nav ul li a:hover { color: var(--ana-turuncu); }
+
+        /* --- HERO --- */
+        .hero {
+            height: 80vh;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
+                        url('https://avatars.mds.yandex.net/i?id=cfd565fdfe1e0bd1258bce74f4e4455c6eef0d94-11951399-images-thumbs&n=13');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--beyaz);
+        }
+
+        .hero-text h1 {
+            font-size: clamp(35px, 6vw, 70px);
+            font-weight: 900;
+        }
+
+        .hero-text span {
+            font-family: 'Caveat', cursive;
+            color: var(--ana-turuncu);
+            font-size: 0.9em;
+        }
+
+        /* --- KATEGORİ SEÇİCİ (FİLTRE GÖRÜNÜMLÜ) --- */
+        .category-info {
+            padding: 60px 8% 20px;
+            text-align: center;
+        }
+
+        .category-info h2 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .orange-line {
+            width: 60px;
+            height: 4px;
+            background: var(--ana-turuncu);
+            margin: 0 auto 40px;
+        }
+
+        /* --- MENÜ KARTLARI --- */
+        .menu-grid {
+            padding: 0 8% 80px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .menu-card {
+            background: var(--beyaz);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            transition: 0.3s;
+            border: 1px solid #eee;
+        }
+
+        .menu-card:hover { transform: translateY(-10px); }
+
+        .menu-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .card-body { padding: 20px; }
+        .tag {
+            background: var(--acik-turuncu);
+            color: var(--ana-turuncu);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+
+        .card-body h3 { margin-bottom: 8px; font-size: 20px; }
+        .card-body p { font-size: 14px; color: #666; }
+
+        /* --- İLETİŞİM / KONUM --- */
+        .footer-cta {
+            background: var(--koyu);
+            color: white;
+            padding: 60px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-maps {
+            background: var(--ana-turuncu);
+            color: white;
+            padding: 15px 35px;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 700;
+            transition: 0.3s;
+        }
+
+        .btn-maps:hover { background: #e67e22; }
+
+        @media (max-width: 768px) {
+            nav { display: none; }
+            .footer-cta { text-align: center; justify-content: center; gap: 20px; }
+        }
+        .whatsapp-float {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        background-color: #25d366;
+        color: white;
+        width: 60px;
+        height: 60px;
+        border-radius: 50px;
+        text-align: center;
+        font-size: 30px;
+        box-shadow: 2px 2px 10px rgba(0,0,0,0.2);
+        z-index: 1000;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-decoration: none;
+    }
+    </style>
+    <a href="https://wa.me/905XXXXXXXXX" class="whatsapp-float" target="_blank">
+   <span>💬</span> </a>
+</head>
+<body>
+
+    <header>
+        <a href="#" class="logo">NEVA<span>KAFE</span></a>
+        <nav>
+            <ul>
+                <li><a href="#home">Ana Sayfa</a></li>
+                <li><a href="#menu">Lezzetler</a></li>
+                <li><a href="#contact">Adres</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="hero-text">
+            <h1>Acı, Tatlı ve <span>Dahası...</span></h1>
+            <p>Sadece çiğköfte değil, günün her saatine uygun lezzetler.</p>
+        </div>
+    </section>
+
+    <section class="category-info" id="menu">
+        <h2>Neler Var?</h2>
+        <div class="orange-line"></div>
+    </section>
+
+    <div class="menu-grid">
+        <a href="cigkofte-menu.html" style="text-decoration: none; color: inherit;">
+    <div class="menu-card">
+        <img src="https://avatars.mds.yandex.net/i?id=c199654ca46fa5a221bf400059087a6aa41d93c2-6503967-images-thumbs&n=13" alt="Çiğköfte">
+        <div class="card-body">
+            <span class="tag">BAHARATLI</span>
+            <h3>Efsane Çiğköfte</h3>
+            <p>Ürün çeşitleri ve güncel fiyatlar için tıklayın.</p>
+        </div>
+    </div>
+</a>
+
+<a href="tost-menu.html" style="text-decoration: none; color: inherit;">
+    <div class="menu-card">
+        <img src="https://avatars.mds.yandex.net/i?id=d7a081486e95afaefd1b8686cece6d9856418df2-5648144-images-thumbs&n=13" alt="Tost">
+        <div class="card-body">
+            <span class="tag">SICAK</span>
+            <h3>Atom Tost</h3>
+            <p>Tost çeşitleri ve güncel fiyatlar için tıklayın.</p>
+        </div>
+    </div>
+</a>
+
+<a href="tatli-menu.html" style="text-decoration: none; color: inherit;">
+    <div class="menu-card">
+        <img src="https://avatars.mds.yandex.net/i?id=66859d805d4a3bba96f06082003f79a2f3a74dc8-5210768-images-thumbs&n=13" alt="Tatlı">
+        <div class="card-body">
+            <span class="tag">TATLI</span>
+            <h3>Tatlı & İçecek</h3>
+            <p>Tatlılar ve içecek fiyatları için tıklayın.</p>
+        </div>
+    </div>
+</a>
+    </div>
+<style>
+    /* Yorumlar Bölümü İçin Ek CSS */
+    .reviews {
+        padding: 80px 8%;
+        background: var(--acik-turuncu);
+        text-align: center;
+    }
+    .review-container {
+        display: flex;
+        gap: 20px;
+        justify-content: center;
+        flex-wrap: wrap;
+        margin-top: 30px;
+    }
+    .review-card {
+        background: white;
+        padding: 30px;
+        border-radius: 15px;
+        width: 300px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    }
+    .stars { color: #f1c40f; margin-bottom: 10px; }
+</style>
+
+<section class="reviews">
+    <h2>Müşterilerimiz Ne Diyor?</h2>
+    <div class="orange-line"></div>
+    <div class="review-container">
+        <div class="review-card">
+            <div class="stars">★★★★★</div>
+            <p>"arkadaş grubu olarak geldik 4 kişi sera gibi bir bölüm var oraya oturduk 10/10 atmosfer abi çok kafadardı öğrenci indirimi yaptı artık buluşma yerimiz burası"</p>
+            <strong style="display:block; margin-top:15px;">- Ahmet Y.</strong>
+        </div>
+        <div class="review-card">
+            <div class="stars">★★★★</div>
+            <p>"Tost saçma derece iyi, esnaf abi aşırı naif ama sipariş biraz gecikti yaklaşık 15dkde geldi o yüzden -1 yıldız."</p>
+            <strong style="display:block; margin-top:15px;">- Ebru T.</strong>
+        </div>
+        <div class="review-card">
+            <div class="stars">★★★★★</div>
+            <p>"Kalabalık değildi siparişimiz zamanında geldi fiyatları uygun öğrenci dostu okuldan eve gelirken 2 günde 1 dürüm alıyorum"</p>
+            <strong style="display:block; margin-top:15px;">- Ömer K.</strong>
+        </div>
+        <div class="review-card">
+            <div class="stars">★★★★★</div>
+            <p>"Dün geçerken canım çok fena dondurma çekti girdim 2 top aldım sonra duramadım 3 top daha aldım yarın tekrar gidicem tadı damağımda "</p>
+            <strong style="display:block; margin-top:15px;">- Selin K.</strong>
+        </div>
+    </div>
+</section>
+</div> 
+
+    <style>
+        .gallery { padding: 60px 8%; text-align: center; background: #fff; }
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 30px;
+        }
+        .gallery-grid img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 10px;
+            transition: 0.3s;
+            filter: grayscale(20%);
+        }
+        .gallery-grid img:hover { transform: scale(1.05); filter: grayscale(0%); }
+    </style>
+
+    <section class="gallery">
+        <h2>Dükkanımızdan Kareler</h2>
+        <div class="orange-line"></div>
+        <div class="gallery-grid">
+            <img src="https://via.placeholder.com/400x300?text=Dükkan+Önü" alt="Dükkan Önü">
+            <img src="https://via.placeholder.com/400x300?text=Taze+Tezgah" alt="Taze Tezgahımız">
+            <img src="https://via.placeholder.com/400x300?text=Sıcak+Tost" alt="Sıcak Tostumuz">
+            <img src="https://via.placeholder.com/400x300?text=Hijyen" alt="Hijyenik Mutfak">
+        </div>
+    </section>
+    <section class="footer-cta" id="contact">
+        <div>
+            <h2>Acıktınız mı?</h2>
+            <p>Sizi dükkanımızda bekliyoruz! Sorularınız için: <a href="tel:02120000000" style="color:var(--ana-turuncu); text-decoration:none; font-weight:bold;">0212 000 00 00</a></p>
+        </div>
+        <a href="https://maps.google.com" target="_blank" class="btn-maps">📍 Yol Tarifi Al</a>
+    </section>
+<style>
+    footer {
+        background: #111;
+        color: white;
+        padding: 60px 8% 20px;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 40px;
+    }
+    footer h4 { color: var(--ana-turuncu); margin-bottom: 20px; }
+    footer p { font-size: 14px; opacity: 0.8; line-height: 2; }
+    .social-links a {
+        color: white;
+        text-decoration: none;
+        margin-right: 15px;
+        font-size: 20px;
+    }
+    .copyright {
+        text-align: center;
+        padding: 20px;
+        background: #000;
+        color: #555;
+        font-size: 12px;
+    }
+</style>
+
+<footer>
+    <div>
+        <a href="#" class="logo" style="color:white">Neva<span>Kafe</span></a>
+        <p>Lezzetin ve kalitenin buluştuğu nokta. Her gün taze, her gün lezzetli.</p>
+    </div>
+    <div>
+        <h4>Çalışma Saatleri</h4>
+        <p>Pazartesi - Cumartesi: 10:00 - 23:00</p>
+        <p>Pazar: 12:00 - 22:00</p>
+    </div>
+    <style>
+    /* İletişim linklerini daha şık göstermek için ek CSS */
+    .contact-links p { margin-bottom: 12px !important; }
+    .contact-links a { 
+        text-decoration: none; 
+        color: white; 
+        transition: 0.3s; 
+        display: flex; 
+        align-items: center;
+        gap: 10px;
+    }
+    .contact-links a:hover { color: var(--ana-turuncu); transform: translateX(5px); }
+    .icon { font-size: 1.2rem; width: 25px; display: inline-block; }
+</style>
+
+<div class="contact-links">
+    <h4>Bize Ulaşın</h4>
+    
+    <p><a href="tel:+905XXXXXXXXX">
+        <span class="icon">📞</span> Hemen Ara: 05XX XXX XX XX
+    </a></p>
+
+    <p><a href="https://wa.me/905XXXXXXXXX?text=Merhaba,%20bilgi%20almak%20istiyorum." target="_blank">
+        <span class="icon">💬</span> WhatsApp'tan Yaz
+    </a></p>
+
+    <p><a href="sms:+905XXXXXXXXX?body=Merhaba%20Doyumtepe!">
+        <span class="icon">✉️</span> SMS Gönder
+    </a></p>
+
+    <p><a href="http://maps.google.com/?q=Doyumtepe+Cigkofte" target="_blank">
+        <span class="icon">📍</span> Adres Tarifi Al
+    </a></p>
+</div>
+</footer>
+<div class="copyright">
+    &copy; 2026 Doyumtepe. Tüm hakları saklıdır.
+</div>
+</body>
+</html>
