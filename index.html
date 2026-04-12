@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Gurme Lezzet Durağı | Çiğköfte, Tost & Tatlı</title>
+
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=Caveat:wght@700&display=swap" rel="stylesheet">
     
     <style>
@@ -68,7 +69,7 @@
         .hero {
             height: 80vh;
             background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
-                        url('https://avatars.mds.yandex.net/i?id=cfd565fdfe1e0bd1258bce74f4e4455c6eef0d94-11951399-images-thumbs&n=13');
+                        url('https://images.unsplash.com/photo-1600093463592-8e36ae95ef56?auto=format&fit=crop&w=1600&q=80');
             background-size: cover;
             background-position: center;
             display: flex;
@@ -170,9 +171,95 @@
 
         .btn-maps:hover { background: #e67e22; }
 
+        /* --- HAMBURGERxMENÜ --- */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 4px;
+            z-index: 1100;
+        }
+        .hamburger span {
+            display: block;
+            width: 24px;
+            height: 2.5px;
+            background: var(--koyu);
+            border-radius: 3px;
+            transition: 0.3s;
+        }
+        .hamburger.active span:nth-child(1) { transform: translateY(7.5px) rotate(45deg); }
+        .hamburger.active span:nth-child(2) { opacity: 0; }
+        .hamburger.active span:nth-child(3) { transform: translateY(-7.5px) rotate(-45deg); }
+
+        /* --- TABLET (≤1024px) --- */
+        @media (max-width: 1024px) {
+            .menu-grid { grid-template-columns: repeat(2, 1fr); padding: 0 5% 60px; }
+            .review-card { width: calc(50% - 10px); }
+        }
+
+        /* --- MOBİL (≤768px) --- */
         @media (max-width: 768px) {
-            nav { display: none; }
-            .footer-cta { text-align: center; justify-content: center; gap: 20px; }
+            header { padding: 12px 5%; }
+
+            .hamburger { display: flex; }
+
+            nav {
+                display: none;
+                position: fixed;
+                top: 60px;
+                left: 0;
+                width: 100%;
+                background: rgba(255,255,255,0.98);
+                box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+                padding: 10px 0 20px;
+                z-index: 999;
+            }
+            nav.open { display: block; }
+            nav ul { flex-direction: column; align-items: center; gap: 0; }
+            nav ul li { margin: 0; width: 100%; text-align: center; }
+            nav ul li a { display: block; padding: 14px 0; font-size: 14px; border-bottom: 1px solid #f0f0f0; }
+            nav ul li:last-child a { border-bottom: none; }
+
+            .hero { height: 60vh; padding-top: 60px; }
+            .hero-text p { font-size: 13px; padding: 0 20px; }
+
+            .category-info { padding: 40px 5% 15px; }
+            .category-info h2 { font-size: 26px; }
+
+            .menu-grid { grid-template-columns: 1fr 1fr; padding: 0 4% 50px; gap: 14px; }
+            .menu-card img { height: 140px; }
+            .card-body { padding: 14px; }
+            .card-body h3 { font-size: 15px; }
+            .card-body p { font-size: 12px; }
+            .tag { font-size: 10px; padding: 3px 8px; }
+
+            .reviews { padding: 50px 5%; }
+            .review-card { width: 100%; }
+
+            .footer-cta { text-align: center; justify-content: center; gap: 20px; padding: 40px 5%; }
+            .footer-cta h2 { font-size: 22px; }
+            .footer-cta p { font-size: 13px; }
+
+            footer { padding: 40px 5% 20px; gap: 30px; }
+            footer p { font-size: 13px; }
+
+            .hours-tooltip { left: 0; transform: none; width: 240px; }
+            .hours-tooltip::before { left: 30px; }
+            @keyframes tooltip-in {
+                from { opacity: 0; transform: translateY(-6px); }
+                to   { opacity: 1; transform: translateY(0); }
+            }
+        }
+
+        /* --- KÜÇÜK MOBİL (≤480px) --- */
+        @media (max-width: 480px) {
+            .menu-grid { grid-template-columns: 1fr; }
+            .menu-card img { height: 180px; }
+            .logo { font-size: 20px; }
+            .status-badge { font-size: 11px; padding: 5px 10px; }
         }
         .whatsapp-float {
         position: fixed;
@@ -192,89 +279,43 @@
         justify-content: center;
         text-decoration: none;
     }
-    .status-wrapper {
-    display: flex;
-    justify-content: center;
-    margin: 20px 0;
-}
-
-.status-box {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 8px 18px;
-    border-radius: 30px;
-    background: rgba(255, 255, 255, 0.9);
-    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
-    font-weight: 700;
-    font-size: 13px;
-    letter-spacing: 0.5px;
-}
-
-/* Yanıp Sönen Nokta ve Çerçevesi */
-.pulse-point {
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    position: relative;
-    display: inline-block;
-}
-
-/* Etrafındaki Hareketli Halka */
-.pulse-point::before {
-    content: "";
-    position: absolute;
-    width: 100%;
-    height: 100%;
-    border-radius: 50%;
-    animation: status-pulse 2s infinite;
-    opacity: 0.7;
-}
-
-@keyframes status-pulse {
-    0% { transform: scale(1); opacity: 0.8; }
-    100% { transform: scale(2.5); opacity: 0; }
-}
-
-/* Renk Durumları */
-.open .pulse-point, .open .pulse-point::before { background-color: #2ecc71; } /* Yeşil */
-.closed .pulse-point, .closed .pulse-point::before { background-color: #e74c3c; animation: none; } /* Kırmızı (Kapalıyken yanmaz) */
-.open { color: #1b5e20; border: 1px solid #c8e6c9; }
-.closed { color: #b71c1c; border: 1px solid #ffcdd2; }
     </style>
-    <a href="https://wa.me/905XXXXXXXXX" class="whatsapp-float" target="_blank">
-   <span>💬</span> </a>
 </head>
 <body>
+    <a href="https://wa.me/905XXXXXXXXX" class="whatsapp-float" target="_blank">
+        <span>💬</span>
+    </a>
 
     <header>
         <div class="logo-group">
-    <a href="#" class="logo">NEVA<span>KAFE</span></a>
+    <a href="#" class="logo"><span>KAFE</span></a>
     
     <div id="status-indicator" class="status-badge" onclick="toggleHours()">
-        <div class="pulse-container">
-            <span class="dot"></span>
-            <span class="ring"></span>
-        </div>
-        <span id="status-text">Yükleniyor...</span>
-
+        <span class="status-dot"></span>
+        <span id="status-text"></span>
         <div id="hours-tooltip" class="hours-tooltip">
-            <strong>Çalışma Saatlerimiz</strong>
-            <hr>
-            <p>Hafta İçi: 09:00 - 22:00</p>
-            <p>Cumartesi: 09:00 - 23:00</p>
-            <p>Pazar: 10:00 - 22:00</p>
+            <div class="tooltip-header">
+                <span>Çalışma Saatleri</span>
+            </div>
+            <div class="tooltip-body">
+                <div class="tooltip-row"><span>Pazartesi – Cuma</span><span class="tooltip-time">10:00 – 23:00</span></div>
+                <div class="tooltip-row"><span>Cumartesi</span><span class="tooltip-time">10:00 – 23:00</span></div>
+                <div class="tooltip-row"><span>Pazar</span><span class="tooltip-time">12:00 – 22:00</span></div>
+            </div>
+            <div class="tooltip-footer">Tıklayarak kapatabilirsiniz</div>
         </div>
     </div>
 </div>
-</div>
-        <nav>
+        <nav id="main-nav">
             <ul>
-                <li><a href="#home">Ana Sayfa</a></li>
-                <li><a href="#menu">Lezzetler</a></li>
-                <li><a href="#contact">Adres</a></li>
+                <li><a href="#home" onclick="closeMenu()">Ana Sayfa</a></li>
+                <li><a href="#menu" onclick="closeMenu()">Lezzetler</a></li>
+                <li><a href="#contact" onclick="closeMenu()">Adres</a></li>
             </ul>
         </nav>
+        <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Menü">
+            <span></span><span></span><span></span>
+        </button>
     </header>
 
     <section class="hero" id="home">
@@ -317,7 +358,7 @@
         <img src="https://avatars.mds.yandex.net/i?id=66859d805d4a3bba96f06082003f79a2f3a74dc8-5210768-images-thumbs&n=13" alt="Tatlı">
         <div class="card-body">
             <span class="tag">TATLI</span>
-            <h3>Tatlı & İçecek</h3>
+            <h3>Tatlı & Dondurma</h3>
             <p>Tatlılar ve içecek fiyatları için tıklayın.</p>
         </div>
     </div>
@@ -365,101 +406,139 @@
         box-shadow: 0 5px 15px rgba(0,0,0,0.05);
     }
     .stars { color: #f1c40f; margin-bottom: 10px; }
-    /* Logo ve Rozeti Yan Yana Hizalar */
-.logo-group {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-}
+    .logo-group {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+    }
 
-/* Rozet Tasarımı */
-.status-badge {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    padding: 4px 10px;
-    border-radius: 20px;
-    font-size: 10px;
-    font-weight: 800;
-    text-transform: uppercase;
-    border: 1px solid transparent;
-}
+    .status-badge {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 14px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.2px;
+        cursor: pointer;
+        user-select: none;
+        border: 1.5px solid transparent;
+        transition: opacity 0.2s;
+    }
+    .status-badge:hover { opacity: 0.8; }
 
-/* Yanıp Sönen Nokta ve Halka */
-.pulse-container {
-    position: relative;
-    width: 8px;
-    height: 8px;
-}
+    .status-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        flex-shrink: 0;
+    }
 
-.dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    display: block;
-}
+    .status-badge.open {
+        background: #f0fdf4;
+        color: #16a34a;
+        border-color: #bbf7d0;
+    }
+    .status-badge.open .status-dot {
+        background: #22c55e;
+        animation: dot-pulse 2s infinite;
+    }
 
-.ring {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    animation: status-ring-pulse 1.8s ease-out infinite;
-}
+    .status-badge.closed {
+        background: #fff5f5;
+        color: #c0392b;
+        border-color: #fecaca;
+    }
+    .status-badge.closed .status-dot {
+        background: #e74c3c;
+    }
 
-@keyframes status-ring-pulse {
-    0% { transform: scale(1); opacity: 0.8; }
-    100% { transform: scale(3); opacity: 0; }
-}
+    @keyframes dot-pulse {
+        0%   { box-shadow: 0 0 0 0 rgba(34,197,94,0.5); }
+        70%  { box-shadow: 0 0 0 6px rgba(34,197,94,0); }
+        100% { box-shadow: 0 0 0 0 rgba(34,197,94,0); }
+    }
 
-/* Renkler: Açık */
-.open { background: #f0fdf4; color: #166534; border-color: #bbf7d0; }
-.open .dot, .open .ring { background: #22c55e; }
-
-/* Renkler: Kapalı */
-.closed { background: #fef2f2; color: #991b1b; border-color: #fecaca; }
-.closed .dot { background: #ef4444; }
-.closed .ring { display: none; }
-/* Rozeti tıklanabilir yap */
-.status-badge {
-    position: relative;
-    cursor: pointer;
-    user-select: none;
-}
-
-/* Bilgi Kutusu Tasarımı */
-.hours-tooltip {
-    display: none; /* Başlangıçta gizli */
-    position: absolute;
-    top: 130%;
-    left: 0;
-    background: white;
-    color: #333;
-    padding: 12px;
-    border-radius: 12px;
-    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
-    width: 180px;
-    z-index: 1000;
-    border: 1px solid #eee;
-    font-size: 12px;
-    text-transform: none; /* Büyük harf zorunluluğunu kaldırır */
-}
-
-.hours-tooltip.active {
-    display: block;
-    animation: fadeInDown 0.3s ease;
-}
-
-.hours-tooltip strong { color: var(--ana-turuncu, #ff8c00); display: block; margin-bottom: 5px; }
-.hours-tooltip hr { border: 0; border-top: 1px solid #eee; margin: 5px 0; }
-.hours-tooltip p { margin: 3px 0; font-weight: 500; }
-
-@keyframes fadeInDown {
-    from { opacity: 0; transform: translateY(-10px); }
-    to { opacity: 1; transform: translateY(0); }
-}
+    .hours-tooltip {
+        display: none;
+        position: absolute;
+        top: calc(100% + 14px);
+        left: 50%;
+        transform: translateX(-50%);
+        background: #fff;
+        border: 1px solid #e8ecf0;
+        border-radius: 16px;
+        box-shadow: 0 16px 48px rgba(0,0,0,0.13), 0 2px 8px rgba(0,0,0,0.06);
+        width: 260px;
+        z-index: 9999;
+        text-transform: none;
+        overflow: hidden;
+    }
+    .hours-tooltip::before {
+        content: '';
+        position: absolute;
+        top: -5px;
+        left: 50%;
+        transform: translateX(-50%) rotate(45deg);
+        width: 10px;
+        height: 10px;
+        background: #ff8c00;
+        border-radius: 2px;
+    }
+    .hours-tooltip.active {
+        display: block;
+        animation: tooltip-in 0.18s ease;
+    }
+    @keyframes tooltip-in {
+        from { opacity: 0; transform: translateX(-50%) translateY(-6px); }
+        to   { opacity: 1; transform: translateX(-50%) translateY(0); }
+    }
+    .tooltip-header {
+        background: #ff8c00;
+        padding: 12px 16px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+    .tooltip-header span {
+        font-size: 12px;
+        font-weight: 700;
+        color: #fff;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+    }
+    .tooltip-body {
+        padding: 8px 0;
+    }
+    .tooltip-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 9px 16px;
+        color: #4a5568;
+        font-size: 13px;
+        font-weight: 500;
+        border-bottom: 1px solid #f7f8fa;
+    }
+    .tooltip-row:last-child { border-bottom: none; }
+    .tooltip-row .tooltip-time {
+        font-weight: 700;
+        color: #1a202c;
+        background: #f7f8fa;
+        padding: 2px 8px;
+        border-radius: 6px;
+        font-size: 12px;
+    }
+    .tooltip-footer {
+        padding: 10px 16px;
+        background: #f7f8fa;
+        border-top: 1px solid #edf0f3;
+        font-size: 11px;
+        color: #94a3b8;
+        text-align: center;
+    }
 </style>
 
 <section class="reviews">
@@ -469,56 +548,22 @@
         <div class="review-card">
             <div class="stars">★★★★★</div>
             <p>"arkadaş grubu olarak geldik 4 kişi sera gibi bir bölüm var oraya oturduk 10/10 atmosfer abi çok kafadardı öğrenci indirimi yaptı artık buluşma yerimiz burası"</p>
-            <strong style="display:block; margin-top:15px;">- Ahmet Y.</strong>
         </div>
         <div class="review-card">
             <div class="stars">★★★★</div>
             <p>"Tost saçma derece iyi, esnaf abi aşırı naif ama sipariş biraz gecikti yaklaşık 15dkde geldi o yüzden -1 yıldız."</p>
-            <strong style="display:block; margin-top:15px;">- Ebru T.</strong>
         </div>
         <div class="review-card">
             <div class="stars">★★★★★</div>
             <p>"Kalabalık değildi siparişimiz zamanında geldi fiyatları uygun öğrenci dostu okuldan eve gelirken 2 günde 1 dürüm alıyorum"</p>
-            <strong style="display:block; margin-top:15px;">- Ömer K.</strong>
         </div>
         <div class="review-card">
             <div class="stars">★★★★★</div>
             <p>"Dün geçerken canım çok fena dondurma çekti girdim 2 top aldım sonra duramadım 3 top daha aldım yarın tekrar gidicem tadı damağımda "</p>
-            <strong style="display:block; margin-top:15px;">- Selin K.</strong>
         </div>
     </div>
 </section>
-</div> 
 
-    <style>
-        .gallery { padding: 60px 8%; text-align: center; background: #fff; }
-        .gallery-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 15px;
-            margin-top: 30px;
-        }
-        .gallery-grid img {
-            width: 100%;
-            height: 200px;
-            object-fit: cover;
-            border-radius: 10px;
-            transition: 0.3s;
-            filter: grayscale(20%);
-        }
-        .gallery-grid img:hover { transform: scale(1.05); filter: grayscale(0%); }
-    </style>
-
-    <section class="gallery">
-        <h2>Dükkanımızdan Kareler</h2>
-        <div class="orange-line"></div>
-        <div class="gallery-grid">
-            <img src="https://via.placeholder.com/400x300?text=Dükkan+Önü" alt="Dükkan Önü">
-            <img src="https://via.placeholder.com/400x300?text=Taze+Tezgah" alt="Taze Tezgahımız">
-            <img src="https://via.placeholder.com/400x300?text=Sıcak+Tost" alt="Sıcak Tostumuz">
-            <img src="https://via.placeholder.com/400x300?text=Hijyen" alt="Hijyenik Mutfak">
-        </div>
-    </section>
     <section class="footer-cta" id="contact">
         <div>
             <h2>Acıktınız mı?</h2>
@@ -554,7 +599,7 @@
 
 <footer>
     <div>
-        <a href="#" class="logo" style="color:white">Neva<span>Kafe</span></a>
+        <a href="#" class="logo" style="color:white"><span>Kafe</span></a>
         <p>Lezzetin ve kalitenin buluştuğu nokta. Her gün taze, her gün lezzetli.</p>
     </div>
     <div>
@@ -588,17 +633,17 @@
         <span class="icon">💬</span> WhatsApp'tan Yaz
     </a></p>
 
-    <p><a href="sms:+905XXXXXXXXX?body=Merhaba%20Doyumtepe!">
+    <p><a href="sms:+905XXXXXXXXX?body=Merhaba!">
         <span class="icon">✉️</span> SMS Gönder
     </a></p>
 
-    <p><a href="http://maps.google.com/?q=Doyumtepe+Cigkofte" target="_blank">
+    <p><a href="https://maps.google.com" target="_blank">
         <span class="icon">📍</span> Adres Tarifi Al
     </a></p>
 </div>
 </footer>
 <div class="copyright">
-    &copy; 2026 Doyumtepe. Tüm hakları saklıdır.
+    &copy; 2026 Kafe. Tüm hakları saklıdır.
 </div>
 <script>
     function updateStatus() {
@@ -607,22 +652,34 @@
         const container = document.getElementById('status-indicator');
         const text = document.getElementById('status-text');
         
-        // Çalışma Saatleri: 09:00 - 22:00
-        const isOpen = hour >= 9 && hour < 22;
+        // Çalışma Saatleri: Pzt-Cmt 10:00-23:00, Paz 12:00-22:00
+        const day = now.getDay(); // 0=Pazar
+        const isOpen = day === 0 ? (hour >= 12 && hour < 22) : (hour >= 10 && hour < 23);
 
         if (isOpen) {
             container.classList.add('open');
             container.classList.remove('closed');
-            text.innerHTML = "ŞU AN AÇIĞIZ";
+            text.innerHTML = "Şuan Açık";
         } else {
             container.classList.add('closed');
             container.classList.remove('open');
-            text.innerHTML = "ŞU AN KAPALIYIZ";
+            text.innerHTML = "Kapalı";
         }
     }
 
     updateStatus();
-    setInterval(updateStatus, 60000); // Her dakika kontrol et
+    setInterval(updateStatus, 60000);
+
+    function toggleMenu() {
+        const nav = document.getElementById('main-nav');
+        const btn = document.getElementById('hamburger');
+        nav.classList.toggle('open');
+        btn.classList.toggle('active');
+    }
+    function closeMenu() {
+        document.getElementById('main-nav').classList.remove('open');
+        document.getElementById('hamburger').classList.remove('active');
+    } // Her dakika kontrol et
     function toggleHours() {
     const tooltip = document.getElementById('hours-tooltip');
     tooltip.classList.toggle('active');
